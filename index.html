@@ -297,7 +297,7 @@ textarea{resize:vertical;min-height:74px}
   });
  }
 
- var DESTINO = 'https://script.google.com/macros/s/AKfycbxOKpscryAqwtPlBXrOKfAhBoubrKPRNu9rLAhUyTh6LeC4YjhhJ5pJ_nDEQD_eB6kEyw/exec';
+ var DESTINO = 'https://script.google.com/macros/s/AKfycby7NSlDPN65OTby1swWv7oO7lqYO-JoXxLFsox_tQVstiDNkMFVJEMwalZYWUddB386ig/exec';
  var step1 = document.getElementById('step1');
  var step2 = document.getElementById('step2');
  var form = document.getElementById('betaForm');
@@ -314,15 +314,10 @@ textarea{resize:vertical;min-height:74px}
  var nivel = '';
 
  function sendPayload(email, nombre, niv, idea, tag, onDone){
-  var partes = [tag];
-  if(nombre) partes.push('Nombre: ' + nombre);
-  if(niv) partes.push('Nivel: ' + niv);
-  if(idea) partes.push('Idea: ' + idea);
-
   try{
-   var saved = JSON.parse(localStorage.getItem('chc_prebeta_qr') || '[]');
+   var saved = JSON.parse(localStorage.getItem('partita_prebeta') || '[]');
    saved.push({ email: email, nombre: nombre, nivel: niv, idea: idea, tag: tag, ts: new Date().toISOString() });
-   localStorage.setItem('chc_prebeta_qr', JSON.stringify(saved));
+   localStorage.setItem('partita_prebeta', JSON.stringify(saved));
   }catch(err){}
 
   var fd = new URLSearchParams();
@@ -330,7 +325,7 @@ textarea{resize:vertical;min-height:74px}
   fd.append('nombre', nombre);
   fd.append('nivel', niv);
   fd.append('idea', idea);
-  fd.append('origen', partes.join(' | '));
+  fd.append('origen', tag);
 
   if(navigator.onLine){
    fetch(DESTINO, { method: 'POST', mode: 'no-cors', body: fd })
@@ -371,7 +366,7 @@ textarea{resize:vertical;min-height:74px}
   submitBtn.disabled = true;
   submitBtn.textContent = 'Enviando…';
 
-  sendPayload(email, '', '', '', 'chamberi-beta', function(){
+  sendPayload(email, '', '', '', 'partita-beta', function(){
    savedEmail.textContent = email;
    step1.style.display = 'none';
    optForm.style.display = '';
@@ -393,7 +388,7 @@ textarea{resize:vertical;min-height:74px}
   }
   optBtn.disabled = true;
   optBtn.textContent = 'Guardando…';
-  sendPayload(currentEmail, nombre, nivel, idea, 'chamberi-beta-detalles', function(){
+  sendPayload(currentEmail, nombre, nivel, idea, 'partita-beta-detalles', function(){
    optForm.style.display = 'none';
    optSaved.classList.add('show');
    optBtn.disabled = false;
